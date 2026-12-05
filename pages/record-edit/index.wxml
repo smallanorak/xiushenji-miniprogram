@@ -1,0 +1,63 @@
+<view class="page theme-{{theme}} edit-page">
+  <view class="page-head">
+    <view class="page-title">编辑记录</view>
+    <view class="page-sub">只改这一笔，不改变已解锁成就</view>
+  </view>
+
+  <view class="content">
+    <view class="filter-row" style="margin-top: 24rpx;">
+      <view
+        wx:for="{{tabs}}"
+        wx:key="key"
+        class="filter-pill {{currentTab === item.key ? 'active' : ''}}"
+        data-key="{{item.key}}"
+        bindtap="onResource"
+      >{{item.name}}</view>
+    </view>
+
+    <view class="card">
+      <view class="section-head">
+        <view class="section-title">{{currentMeta.name}}</view>
+        <view class="type-switch">
+          <view class="type-option {{recordType === 'expense' ? 'active' : ''}}" data-type="expense" bindtap="onType">支出</view>
+          <view class="type-option {{recordType === 'income' ? 'active' : ''}}" data-type="income" bindtap="onType">收入</view>
+        </view>
+      </view>
+
+      <view class="category-grid">
+        <view
+          wx:for="{{categories}}"
+          wx:key="name"
+          class="category {{selectedName === item.name ? 'active' : ''}}"
+          data-name="{{item.name}}"
+          bindtap="onCategory"
+        >
+          <view class="category-icon" style="color: {{item.color}};">{{item.icon}}</view>
+          <view class="category-name">{{item.name}}</view>
+        </view>
+      </view>
+
+      <view class="amount-row">
+        <text class="amount-unit">{{currentMeta.symbol}}</text>
+        <input class="amount-input" type="digit" value="{{amount}}" placeholder="0.00" bindinput="onAmount" />
+        <text class="amount-suffix">{{currentMeta.unit}}</text>
+      </view>
+
+      <view class="form-row">
+        <picker mode="date" value="{{date}}" bindchange="onDate">
+          <view class="picker-value">{{date}}</view>
+        </picker>
+        <picker mode="time" value="{{time}}" bindchange="onTime">
+          <view class="picker-value">{{time}}</view>
+        </picker>
+      </view>
+
+      <input class="text-input" value="{{location}}" maxlength="30" placeholder="地点（选填）" bindinput="onLocation" />
+
+      <button class="primary-btn" hover-class="none" bindtap="onSave">保存修改</button>
+      <button class="ghost-btn danger-text" hover-class="none" bindtap="onDelete">删除记录</button>
+    </view>
+
+    <view class="safe-bottom"></view>
+  </view>
+</view>

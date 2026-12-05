@@ -1,0 +1,41 @@
+<view class="page theme-{{theme}}">
+  <view class="page-head">
+    <view class="page-title">成长</view>
+    <view class="page-sub">每一枚徽章，都是坚持的痕迹</view>
+  </view>
+
+  <view class="content">
+    <view class="card" style="margin-top: 24rpx;">
+      <view class="section-head">
+        <view class="section-title">Lv.{{level}} · {{levelTitle}}</view>
+        <view class="section-link">{{totalPoints}} 积分</view>
+      </view>
+      <view class="level-track" style="background: var(--divider);">
+        <view class="level-fill" style="width: {{levelPct}}%; background: var(--primary);"></view>
+      </view>
+      <view class="small-note" style="margin-top: 12rpx;">每 100 积分升一级，满级为 Lv.8。</view>
+    </view>
+
+    <view class="section" style="margin-top: 28rpx;">
+      <view class="section-head">
+        <view class="section-title">成就徽章</view>
+        <view class="section-link">{{unlockedCount}}/{{items.length}}</view>
+      </view>
+      <view class="achievement-grid">
+        <view class="achievement-card {{item.unlocked ? '' : 'locked'}}" wx:for="{{items}}" wx:key="id">
+          <view class="achievement-icon" style="background: {{item.unlocked ? item.color : '#B8B8B8'}};">{{item.icon}}</view>
+          <view class="achievement-name">{{item.name}}</view>
+          <view class="achievement-desc">{{item.desc}}</view>
+          <view class="achievement-progress">
+            <view class="achievement-progress-fill" style="width: {{item.pct}}%;"></view>
+          </view>
+          <view class="achievement-points">{{item.unlocked ? '已解锁 · ' + item.points + ' 积分' : item.current + '/' + item.target}}</view>
+        </view>
+      </view>
+    </view>
+
+    <view class="card empty" wx:if="{{items.length === 0}}">还没有成就数据。</view>
+
+    <view class="safe-bottom"></view>
+  </view>
+</view>

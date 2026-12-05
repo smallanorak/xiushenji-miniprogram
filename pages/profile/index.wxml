@@ -1,0 +1,121 @@
+<view class="page theme-{{theme}}">
+  <view class="page-head">
+    <view class="page-title">我的</view>
+    <view class="page-sub">数据留在本机，主题随心意</view>
+  </view>
+
+  <view class="content">
+    <view class="profile-card" style="margin-top: 24rpx;">
+      <view class="avatar">🧘</view>
+      <view class="profile-main">
+        <view class="profile-name">修身者</view>
+        <view class="profile-sub">Lv.{{level}} · {{levelTitle}}</view>
+        <view class="profile-stats">
+          <view class="profile-stat">
+            <view class="profile-stat-value">{{totalRecords}}</view>
+            <view class="profile-stat-label">累计记账</view>
+          </view>
+          <view class="profile-stat">
+            <view class="profile-stat-value">{{continuous}}</view>
+            <view class="profile-stat-label">连续天数</view>
+          </view>
+          <view class="profile-stat">
+            <view class="profile-stat-value">{{unlockedCount}}/8</view>
+            <view class="profile-stat-label">成就</view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view class="section" style="margin-top: 28rpx;">
+      <view class="section-head"><view class="section-title">外观与设置</view></view>
+      <view class="card">
+        <view class="setting-row" bindtap="openThemeSheet">
+          <view class="setting-label">外观主题</view>
+          <view class="setting-value">{{themeName}} ›</view>
+        </view>
+        <view class="setting-row" bindtap="openBudgetSheet">
+          <view class="setting-label">目标与上限</view>
+          <view class="setting-value">四资源额度 ›</view>
+        </view>
+        <view class="setting-row" bindtap="goAchievements">
+          <view class="setting-label">成长成就</view>
+          <view class="setting-value">{{unlockedCount}}/8 已解锁 ›</view>
+        </view>
+        <view class="setting-row" bindtap="exportData">
+          <view class="setting-label">数据备份</view>
+          <view class="setting-value">复制 JSON ›</view>
+        </view>
+      </view>
+    </view>
+
+    <view class="section">
+      <view class="section-head"><view class="section-title">关于</view></view>
+      <view class="card">
+        <view class="setting-row">
+          <view class="setting-label">版本</view>
+          <view class="setting-value">小程序首版 0.1.0</view>
+        </view>
+        <view class="setting-row">
+          <view class="setting-label">数据存储</view>
+          <view class="setting-value">仅保存在本机</view>
+        </view>
+        <view class="small-note" style="margin-top: 16rpx;">
+          修身记不是只记钱的账本，而是把金钱、时间、情感、精力放在同一套流水里，帮你看清自己真正消耗了什么。
+        </view>
+      </view>
+    </view>
+
+    <view class="safe-bottom"></view>
+  </view>
+
+  <view class="sheet-mask" wx:if="{{showThemeSheet}}" bindtap="closeThemeSheet"></view>
+  <view class="sheet" wx:if="{{showThemeSheet}}">
+    <view class="sheet-head">
+      <view class="sheet-title">外观主题</view>
+      <view class="sheet-close" bindtap="closeThemeSheet">×</view>
+    </view>
+    <view class="theme-grid">
+      <view
+        class="theme-card {{item.selected ? 'active' : ''}}"
+        wx:for="{{themeOptions}}"
+        wx:key="key"
+        data-key="{{item.key}}"
+        bindtap="onSelectTheme"
+      >
+        <view class="theme-swatch" style="background: {{item.preview}};"></view>
+        <view class="theme-name">{{item.name}}</view>
+        <view class="theme-check" wx:if="{{item.selected}}">✓</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="sheet-mask" wx:if="{{showBudgetSheet}}" bindtap="closeBudgetSheet"></view>
+  <view class="sheet" wx:if="{{showBudgetSheet}}">
+    <view class="sheet-head">
+      <view class="sheet-title">目标与上限</view>
+      <view class="sheet-close" bindtap="closeBudgetSheet">×</view>
+    </view>
+    <view class="small-note" style="margin-bottom: 10rpx;">额度只统计支出，超过 60% 提醒，超过 80% 预警。</view>
+    <view class="budget-edit-row" wx:for="{{budgetOptions}}" wx:key="resourceType">
+      <view class="budget-edit-head">
+        <view class="budget-edit-name">{{item.icon}} {{item.name}}</view>
+        <switch checked="{{item.enabled}}" color="{{item.color}}" data-key="{{item.resourceType}}" bindchange="onBudgetToggle" />
+      </view>
+      <view class="budget-edit-controls">
+        <input
+          class="budget-limit-input"
+          type="digit"
+          value="{{item.limitText}}"
+          data-key="{{item.resourceType}}"
+          bindinput="onBudgetLimit"
+        />
+        <text class="setting-value" style="margin-right: 10rpx;">{{item.unit}}</text>
+        <picker range="{{periodOptions}}" value="{{item.periodIndex}}" data-key="{{item.resourceType}}" bindchange="onBudgetPeriod">
+          <view class="period-picker">{{item.periodLabel}}</view>
+        </picker>
+      </view>
+    </view>
+    <button class="primary-btn" hover-class="none" bindtap="saveBudgets">保存额度</button>
+  </view>
+</view>

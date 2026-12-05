@@ -1,0 +1,54 @@
+<view class="page theme-{{theme}}">
+  <view class="page-head">
+    <view class="page-title">明细</view>
+    <view class="page-sub">四资源流水，按时间倒序</view>
+  </view>
+
+  <view class="content">
+    <view class="filter-row">
+      <view
+        wx:for="{{tabs}}"
+        wx:key="key"
+        class="filter-pill {{currentTab === item.key ? 'active' : ''}}"
+        data-key="{{item.key}}"
+        bindtap="onTab"
+      >{{item.name}}</view>
+      <picker mode="date" fields="month" value="{{month}}" bindchange="onMonth">
+        <view class="month-picker">{{monthLabel}}</view>
+      </picker>
+    </view>
+
+    <input class="search-input" value="{{search}}" placeholder="搜分类或地点" bindinput="onSearch" />
+
+    <view wx:if="{{sections.length}}">
+      <view class="date-group" wx:for="{{sections}}" wx:key="key">
+        <view class="date-label">{{item.label}} · {{item.totalText}}</view>
+        <view class="card">
+          <view
+            class="record-row"
+            wx:for="{{item.items}}"
+            wx:for-item="row"
+            wx:key="id"
+            data-id="{{row.id}}"
+            bindtap="onRecordTap"
+          >
+            <view class="record-icon" style="color: {{row.color}};">{{row.icon}}</view>
+            <view class="record-main">
+              <view class="record-title">{{row.category}}</view>
+              <view class="record-sub">{{row.timeLabel}}{{row.location ? ' · ' + row.location : ''}}</view>
+            </view>
+            <view class="record-amount {{row.type}}">{{row.type === 'expense' ? '−' : '+'}}{{row.amountText}} {{row.unit}}</view>
+          </view>
+        </view>
+      </view>
+      <view class="small-note">共 {{count}} 笔 · 点一条记录可编辑或删除</view>
+    </view>
+
+    <view class="card empty" wx:else>
+      <view>{{search ? '没有匹配的记录。' : '这个月还没有记录。'}}</view>
+      <button class="primary-btn" hover-class="none" bindtap="goHome">去记一笔</button>
+    </view>
+
+    <view class="safe-bottom"></view>
+  </view>
+</view>

@@ -1,0 +1,119 @@
+<view class="page theme-{{theme}}">
+  <view class="hero">
+    <view class="hero-top">
+      <view>
+        <view class="brand">修身记</view>
+        <view class="slogan">记的是数字，修的是自身</view>
+      </view>
+      <view class="hero-date">{{todayLabel}}</view>
+    </view>
+
+    <view class="level-card">
+      <view class="level-badge">Lv.{{level}}</view>
+      <view class="level-main">
+        <view class="level-title">{{levelTitle}}</view>
+        <view class="level-track"><view class="level-fill" style="width: {{levelPct}}%;"></view></view>
+      </view>
+      <view class="level-points">{{totalPoints}} 积分</view>
+    </view>
+
+    <view class="summary-grid">
+      <view
+        wx:for="{{summary}}"
+        wx:key="key"
+        class="summary-card {{currentTab === item.key ? 'active' : ''}}"
+        data-key="{{item.key}}"
+        bindtap="onSelectResource"
+      >
+        <view class="summary-top"><text class="summary-icon">{{item.icon}}</text><text>{{item.name}}</text></view>
+        <view class="summary-value">
+          <text class="summary-sign">{{item.sign}}</text>{{item.display}}<text class="summary-unit">{{item.unit}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="content">
+    <view class="section card">
+      <view class="section-head">
+        <view class="section-title">记一笔</view>
+        <view class="type-switch">
+          <view class="type-option {{recordType === 'expense' ? 'active' : ''}}" data-type="expense" bindtap="onType">支出</view>
+          <view class="type-option {{recordType === 'income' ? 'active' : ''}}" data-type="income" bindtap="onType">收入</view>
+        </view>
+      </view>
+
+      <view class="category-grid">
+        <view
+          wx:for="{{categories}}"
+          wx:key="name"
+          class="category {{selectedName === item.name ? 'active' : ''}}"
+          data-name="{{item.name}}"
+          bindtap="onCategory"
+        >
+          <view class="category-icon" style="color: {{item.color}};">{{item.icon}}</view>
+          <view class="category-name">{{item.name}}</view>
+        </view>
+      </view>
+
+      <view class="amount-row">
+        <text class="amount-unit">{{currentMeta.symbol}}</text>
+        <input class="amount-input" type="digit" value="{{amount}}" placeholder="0.00" bindinput="onAmount" />
+        <text class="amount-suffix">{{currentMeta.unit}}</text>
+      </view>
+
+      <view class="form-row">
+        <picker mode="date" value="{{date}}" bindchange="onDate">
+          <view class="picker-value">{{date}}</view>
+        </picker>
+        <picker mode="time" value="{{time}}" bindchange="onTime">
+          <view class="picker-value">{{time}}</view>
+        </picker>
+      </view>
+
+      <input class="text-input" value="{{location}}" maxlength="30" placeholder="地点（选填）" bindinput="onLocation" />
+      <button class="primary-btn" hover-class="none" bindtap="onSubmit">记一笔</button>
+    </view>
+
+    <view class="section" wx:if="{{budgets.length}}">
+      <view class="section-head">
+        <view class="section-title">额度</view>
+        <view class="section-link" bindtap="goProfile">设置</view>
+      </view>
+      <view class="card budget-card">
+        <view class="budget-row" wx:for="{{budgets}}" wx:key="resourceType">
+          <view class="budget-head">
+            <text class="budget-name">{{item.icon}} {{item.name}}</text>
+            <text class="budget-meta">{{item.usedText}} / {{item.limitText}} {{item.unit}}</text>
+          </view>
+          <view class="progress">
+            <view class="progress-fill {{item.level}}" style="width: {{item.pctWidth}}%;"></view>
+          </view>
+          <view class="budget-foot">{{item.periodLabel}} · {{item.remainText}}</view>
+        </view>
+      </view>
+    </view>
+
+    <view class="section">
+      <view class="section-head">
+        <view class="section-title">{{currentMeta.name}}记录</view>
+        <view class="section-link" bindtap="goLedger">全部</view>
+      </view>
+      <view class="card" wx:if="{{recent.length}}">
+        <view class="record-row" wx:for="{{recent}}" wx:key="id" data-id="{{item.id}}" bindtap="onRecordTap">
+          <view class="record-icon" style="color: {{item.color}};">{{item.icon}}</view>
+          <view class="record-main">
+            <view class="record-title">{{item.category}}</view>
+            <view class="record-sub">{{item.timeLabel}}{{item.location ? ' · ' + item.location : ''}}</view>
+          </view>
+          <view class="record-amount {{item.type}}">{{item.type === 'expense' ? '−' : '+'}}{{item.amountText}} {{item.unit}}</view>
+        </view>
+      </view>
+      <view class="card empty" wx:else>
+        还没有{{currentMeta.name}}记录。选一个分类，记下第一笔。
+      </view>
+    </view>
+
+    <view class="safe-bottom"></view>
+  </view>
+</view>

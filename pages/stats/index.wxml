@@ -1,0 +1,65 @@
+<view class="page theme-{{theme}}">
+  <view class="page-head">
+    <view class="page-title">统计</view>
+    <view class="page-sub">看见四资源的流向与坚持</view>
+  </view>
+
+  <view class="content">
+    <view class="metric-grid">
+      <view class="metric-card" wx:for="{{metrics}}" wx:key="label">
+        <view class="metric-value">{{item.value}}</view>
+        <view class="metric-label">{{item.label}}</view>
+      </view>
+    </view>
+
+    <view class="section card">
+      <view class="section-head">
+        <view class="section-title">本周记录</view>
+        <view class="section-link">{{weekRange}}</view>
+      </view>
+      <view class="chart">
+        <view class="chart-col {{item.isToday ? 'today' : ''}}" wx:for="{{weekly}}" wx:key="key">
+          <view class="chart-count">{{item.count}}</view>
+          <view class="chart-bar" style="height: {{item.height}}%;"></view>
+          <view class="chart-label">{{item.label}}</view>
+        </view>
+      </view>
+    </view>
+
+    <view class="section">
+      <view class="section-head">
+        <view class="section-title">本月四资源净额</view>
+        <view class="section-link">{{monthLabel}}</view>
+      </view>
+      <view class="card">
+        <view class="record-row" wx:for="{{monthly}}" wx:key="key">
+          <view class="record-icon" style="color: {{item.color}};">{{item.icon}}</view>
+          <view class="record-main">
+            <view class="record-title">{{item.name}}</view>
+            <view class="record-sub">支出 {{item.expenseText}} · 收入 {{item.incomeText}}</view>
+          </view>
+          <view class="record-amount {{item.cls}}">{{item.sign}}{{item.netText}} {{item.unit}}</view>
+        </view>
+      </view>
+    </view>
+
+    <view class="section">
+      <view class="section-head">
+        <view class="section-title">智能分析</view>
+        <view class="section-link" bindtap="goAchievements">成就</view>
+      </view>
+      <view class="card" wx:if="{{analysis.length}}">
+        <view class="analysis-item" wx:for="{{analysis}}" wx:key="text">
+          <view class="analysis-icon">{{item.icon}}</view>
+          <view class="analysis-text">{{item.text}}</view>
+        </view>
+      </view>
+      <view class="card empty" wx:else>
+        暂无记录。开始记账后，这里会显示支出分布与坚持情况。
+        <button class="primary-btn" hover-class="none" bindtap="goHome">去记一笔</button>
+      </view>
+    </view>
+
+    <view class="safe-bottom"></view>
+  </view>
+</view>

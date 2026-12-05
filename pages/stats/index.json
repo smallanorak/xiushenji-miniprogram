@@ -1,0 +1,7 @@
+{
+  "navigationBarTitleText": "统计",
+  "navigationBarBackgroundColor": "#446B66",
+  "navigationBarTextStyle": "white",
+  "backgroundColor": "#F5F0EB",
+  "enablePullDownRefresh": true
+}
