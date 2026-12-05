@@ -4,7 +4,10 @@
 
 [![小程序测试](https://github.com/smallanorak/xiushenji-miniprogram/actions/workflows/test.yml/badge.svg)](https://github.com/smallanorak/xiushenji-miniprogram/actions/workflows/test.yml)
 
-原生微信小程序 MVP，和仓库根目录的单文件 H5 分开维护。不引入 Taro / uni-app，不依赖 npm 包，业务口径复用 H5 的四资源模型。
+原生微信小程序 MVP，和 H5 端分开维护。不引入 Taro / uni-app，不依赖 npm 包，业务口径复用 H5 的四资源模型。
+
+- H5 公开仓：<https://github.com/smallanorak/xiushenji-app>
+- H5 在线 Demo：<https://smallanorak.github.io/xiushenji-app/>
 
 ## 现在能做什么
 
