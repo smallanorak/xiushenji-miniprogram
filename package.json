@@ -4,8 +4,9 @@
   "private": true,
   "description": "修身记微信小程序端：四资源统一账本，原生小程序，本地优先。",
   "scripts": {
-    "test": "node --test tests/core.test.cjs && node tests/static-check.cjs && node tests/smoke.cjs",
+    "test": "node --test tests/core.test.cjs && node --test tests/fortune.test.cjs && node tests/static-check.cjs && node tests/smoke.cjs",
     "test:core": "node --test tests/core.test.cjs",
+    "test:fortune": "node --test tests/fortune.test.cjs",
     "test:static": "node tests/static-check.cjs",
     "test:smoke": "node tests/smoke.cjs"
   },

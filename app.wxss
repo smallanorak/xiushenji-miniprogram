@@ -263,6 +263,139 @@ view, text, input, button, picker, scroll-view {
   padding: 24rpx;
 }
 
+.fortune-card {
+  border-color: var(--primary-light);
+}
+
+.fortune-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.fortune-headtext {
+  min-width: 0;
+}
+
+.fortune-kicker {
+  color: var(--primary);
+  font-size: 20rpx;
+  font-weight: 700;
+  letter-spacing: 4rpx;
+}
+
+.fortune-title {
+  margin-top: 8rpx;
+  color: var(--text);
+  font-family: "Songti SC", "STSong", "SimSun", serif;
+  font-size: 38rpx;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.fortune-source {
+  margin-top: 4rpx;
+  color: var(--text-light);
+  font-size: 20rpx;
+}
+
+.fortune-seal {
+  width: 78rpx;
+  height: 78rpx;
+  flex: 0 0 78rpx;
+  margin-left: 16rpx;
+  border: 2rpx solid var(--primary-light);
+  border-radius: 14rpx;
+  color: var(--primary);
+  font-family: "Songti SC", "STSong", "SimSun", serif;
+  font-size: 40rpx;
+  line-height: 74rpx;
+  text-align: center;
+  background: var(--bg);
+}
+
+.fortune-quote {
+  margin: 22rpx 0 12rpx;
+  padding: 18rpx 20rpx;
+  border-left: 6rpx solid var(--primary);
+  border-radius: 0 14rpx 14rpx 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Songti SC", "STSong", "SimSun", serif;
+  font-size: 26rpx;
+  line-height: 1.7;
+}
+
+.fortune-reading {
+  color: var(--text-secondary);
+  font-size: 24rpx;
+  line-height: 1.65;
+}
+
+.fortune-resource {
+  padding: 16rpx 0 13rpx;
+  border-top: 1rpx dashed var(--divider);
+}
+
+.fortune-resource-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 4rpx;
+}
+
+.fortune-resource-name {
+  color: var(--text);
+  font-size: 24rpx;
+  font-weight: 600;
+}
+
+.fortune-tone {
+  color: var(--text-light);
+  font-size: 20rpx;
+  white-space: nowrap;
+}
+
+.fortune-action {
+  display: flex;
+  align-items: flex-start;
+  margin-top: 6rpx;
+  color: var(--text-secondary);
+  font-size: 24rpx;
+  line-height: 1.55;
+}
+
+.fortune-mark {
+  width: 36rpx;
+  height: 36rpx;
+  flex: 0 0 36rpx;
+  margin-right: 10rpx;
+  border-radius: 50%;
+  font-size: 20rpx;
+  font-weight: 700;
+  line-height: 36rpx;
+  text-align: center;
+}
+
+.fortune-action.yi .fortune-mark {
+  color: var(--success);
+  background: var(--bg);
+}
+
+.fortune-action.ji .fortune-mark {
+  color: var(--warning-text);
+  background: var(--bg);
+}
+
+.fortune-note {
+  margin-top: 12rpx;
+  padding-top: 12rpx;
+  border-top: 1rpx dashed var(--divider);
+  color: var(--text-light);
+  font-size: 20rpx;
+  line-height: 1.5;
+}
+
 .type-switch {
   display: flex;
   background: var(--bg);

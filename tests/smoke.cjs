@@ -55,6 +55,8 @@ const home = instantiate(loadPage('pages/home/index.js'));
 home.onLoad();
 assert.equal(home.data.summary.length, 4);
 assert.equal(home.data.currentTab, 'money');
+assert.equal(home.data.fortune.resources.length, 4);
+assert.ok(home.data.fortune.theme.quote);
 
 home.setData({ selectedName: '餐饮', amount: '12.5' });
 home.onSubmit();
@@ -92,4 +94,4 @@ edit.onLoad({ id: '1' });
 assert.equal(edit.data.selectedName, '餐饮');
 assert.equal(edit.data.amount, '12.5');
 
-console.log('页面冒烟通过：首页记账、明细、统计、成就、我的主题切换、编辑页加载');
+console.log('页面冒烟通过：首页记账与签文渲染、明细、统计、成就、我的主题切换、编辑页加载');

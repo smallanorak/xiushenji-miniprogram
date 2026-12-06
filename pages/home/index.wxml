@@ -75,6 +75,31 @@
       <button class="primary-btn" hover-class="none" bindtap="onSubmit">记一笔</button>
     </view>
 
+    <view class="section card fortune-card" wx:if="{{fortune}}">
+      <view class="fortune-head">
+        <view class="fortune-headtext">
+          <view class="fortune-kicker">今日修身签</view>
+          <view class="fortune-title">{{fortune.theme.name}}</view>
+          <view class="fortune-source">{{fortune.theme.source}} · {{fortune.dateKey}}</view>
+        </view>
+        <view class="fortune-seal">修</view>
+      </view>
+
+      <view class="fortune-quote">{{fortune.theme.quote}}</view>
+      <view class="fortune-reading">{{fortune.theme.reading}}</view>
+
+      <view class="fortune-resource" wx:for="{{fortune.resources}}" wx:key="type">
+        <view class="fortune-resource-head">
+          <view class="fortune-resource-name">{{item.icon}} {{item.name}}</view>
+          <view class="fortune-tone">{{item.toneLabel}}</view>
+        </view>
+        <view class="fortune-action yi"><text class="fortune-mark">宜</text><text>{{item.yi}}</text></view>
+        <view class="fortune-action ji"><text class="fortune-mark">忌</text><text>{{item.ji}}</text></view>
+      </view>
+
+      <view class="fortune-note">{{fortune.disclaimer}}</view>
+    </view>
+
     <view class="section" wx:if="{{budgets.length}}">
       <view class="section-head">
         <view class="section-title">额度</view>

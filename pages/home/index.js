@@ -1,5 +1,6 @@
 const store = require('../../utils/store');
 const core = require('../../utils/core');
+const fortuneCore = require('../../utils/fortune');
 const theme = require('../../utils/theme');
 const { RESOURCE_META, CATEGORIES } = require('../../utils/constants');
 
@@ -15,6 +16,7 @@ Page({
     levelPct: 0,
     totalPoints: 0,
     summary: [],
+    fortune: null,
     currentTab: 'money',
     currentMeta: RESOURCE_META.money,
     recordType: 'expense',
@@ -59,7 +61,8 @@ Page({
     const type = this.data.recordType === 'income' ? 'income' : 'expense';
     const now = new Date();
     const summary = core.buildSummary(records);
-    const budgets = core.buildBudgets(records, store.loadBudgets(), now)
+    const builtBudgets = core.buildBudgets(records, store.loadBudgets(), now);
+    const budgets = builtBudgets
       .filter(b => b.enabled)
       .map(b => Object.assign({}, b, {
         pctWidth: Math.min(100, Math.max(0, b.pct)),
@@ -69,6 +72,13 @@ Page({
           ? '剩余 ' + core.formatQty(b.remain) + ' ' + b.unit
           : '超出 ' + core.formatQty(-b.remain) + ' ' + b.unit
       }));
+    const fortune = fortuneCore.buildDailyFortune({
+      date: now,
+      records,
+      budgets: builtBudgets,
+      owner: 'guest',
+      resourceMeta: RESOURCE_META
+    });
     const recent = core.sortRecords(records)
       .filter(r => r.resourceType === tab)
       .slice(0, 5)
@@ -84,6 +94,7 @@ Page({
       levelPct: core.levelProgressOf(progress.totalPoints),
       totalPoints: progress.totalPoints,
       summary: summary,
+      fortune: fortune,
       currentTab: tab,
       currentMeta: RESOURCE_META[tab],
       categories: CATEGORIES[tab][type],
