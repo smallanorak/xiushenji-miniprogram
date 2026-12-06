@@ -59,7 +59,8 @@ function buildViewModel(result, profile) {
     missingText: result.missingElements.length
       ? `明字未见：${result.missingElements.join('、')}`
       : '五行明字齐全',
-    dayMasterText: `日主：${result.dayMaster.stem}${result.dayMaster.elementName} · 简化参考 ${result.dayMaster.strength.label}`,
+    dayMasterText: `日主：${result.dayMaster.stem}${result.dayMaster.elementName} · ${result.dayMaster.strength.label}`,
+    monthMetaText: `月令 ${result.pillars.month.branch}月`,
     strengthNote: `${result.dayMaster.strength.note}；月令 ${result.monthJie} 后，${result.pillars.month.branch}月。强弱只看明字与月令权重，不等同于专业命理判断。`,
     todayText: `今日干支：${result.today.year}年 ${result.today.month}月 ${result.today.day}日（历法对照，不作吉凶判断）`,
     disclaimer: result.disclaimer
@@ -78,6 +79,7 @@ Page({
     cityIndex: 0,
     cityName: '北京',
     longitudeText: '116.4074',
+    hintOpen: false,
     result: null
   },
 
@@ -184,6 +186,10 @@ Page({
 
   cancel() {
     this.setData({ editing: false });
+  },
+
+  toggleHint() {
+    this.setData({ hintOpen: !this.data.hintOpen });
   },
 
   remove() {

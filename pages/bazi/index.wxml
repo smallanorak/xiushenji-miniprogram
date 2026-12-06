@@ -82,7 +82,9 @@
 
         <view class="bazi-daymaster">
           <view class="bazi-daymaster-main">{{result.dayMasterText}}</view>
-          <view class="bazi-daymaster-note">{{result.strengthNote}}</view>
+          <view class="bazi-daymaster-meta">{{result.monthMetaText}}</view>
+          <view class="bazi-hint" catchtap="toggleHint" aria-role="button" aria-label="日主强弱口径说明">i</view>
+          <view class="bazi-hint-tip" wx:if="{{hintOpen}}">{{result.strengthNote}}</view>
         </view>
 
         <view class="bazi-today">{{result.todayText}}</view>
