@@ -38,6 +38,10 @@
           <view class="setting-label">目标与上限</view>
           <view class="setting-value">四资源额度 ›</view>
         </view>
+        <view class="setting-row" bindtap="goBazi">
+          <view class="setting-label">生辰排盘</view>
+          <view class="setting-value">{{baziSummary}} ›</view>
+        </view>
         <view class="setting-row" bindtap="goAchievements">
           <view class="setting-label">成长成就</view>
           <view class="setting-value">{{unlockedCount}}/8 已解锁 ›</view>

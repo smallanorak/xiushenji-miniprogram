@@ -5,7 +5,8 @@
     "pages/stats/index",
     "pages/profile/index",
     "pages/achievements/index",
-    "pages/record-edit/index"
+    "pages/record-edit/index",
+    "pages/bazi/index"
   ],
   "window": {
     "navigationBarTitleText": "修身记",

@@ -97,6 +97,7 @@
         <view class="fortune-action ji"><text class="fortune-mark">忌</text><text>{{item.ji}}</text></view>
       </view>
 
+      <view class="fortune-bazi-link" bindtap="goBazi">打开生辰排盘 · 四柱与五行 ›</view>
       <view class="fortune-note">{{fortune.disclaimer}}</view>
     </view>
 

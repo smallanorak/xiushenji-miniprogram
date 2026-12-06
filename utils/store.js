@@ -5,7 +5,8 @@ const KEYS = {
   records: 'xiushenji_records',
   budgets: 'xiushenji_budgets',
   progress: 'xiushenji_progress',
-  theme: 'xiushenji_theme'
+  theme: 'xiushenji_theme',
+  bazi: 'xiushenji_bazi'
 };
 
 function read(key, fallback) {
@@ -104,6 +105,33 @@ function saveTheme(theme) {
   return write(KEYS.theme, theme);
 }
 
+function loadBaziProfile() {
+  const raw = read(KEYS.bazi, null);
+  if (!raw || typeof raw !== 'object') return null;
+  const year = Number(raw.year);
+  const month = Number(raw.month);
+  const day = Number(raw.day);
+  const hour = Number(raw.hour);
+  const minute = Number(raw.minute);
+  const longitude = Number(raw.longitude);
+  if (![year, month, day, hour, minute, longitude].every(isFinite)) return null;
+  return { year, month, day, hour, minute, longitude, cityName: String(raw.cityName || '') };
+}
+
+function saveBaziProfile(profile) {
+  return write(KEYS.bazi, profile || null);
+}
+
+function clearBaziProfile() {
+  try {
+    wx.removeStorageSync(KEYS.bazi);
+    return true;
+  } catch (err) {
+    console.warn('删除生辰信息失败', err);
+    return false;
+  }
+}
+
 function nextId(records) {
   const ids = (records || []).map(r => Number(r.id) || 0);
   return Math.max.apply(null, ids.concat([0])) + 1;
@@ -132,6 +160,9 @@ module.exports = {
   saveProgress,
   loadTheme,
   saveTheme,
+  loadBaziProfile,
+  saveBaziProfile,
+  clearBaziProfile,
   nextId,
   exportPayload
 };

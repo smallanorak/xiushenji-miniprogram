@@ -94,4 +94,14 @@ edit.onLoad({ id: '1' });
 assert.equal(edit.data.selectedName, '餐饮');
 assert.equal(edit.data.amount, '12.5');
 
-console.log('页面冒烟通过：首页记账与签文渲染、明细、统计、成就、我的主题切换、编辑页加载');
+const baziPage = instantiate(loadPage('pages/bazi/index.js'));
+baziPage.onLoad();
+assert.ok(baziPage.data.cityNames.length >= 30);
+baziPage.setData({ dateText: '2024-02-10', timeText: '12:00', cityName: '北京', longitudeText: '116.4074' });
+baziPage.save();
+assert.equal(baziPage.data.result.title, '甲辰 · 丙寅 · 甲辰 · 庚午');
+assert.ok(storage.xiushenji_bazi);
+profile.refresh();
+assert.equal(profile.data.baziSummary, '北京 · 已录入');
+
+console.log('页面冒烟通过：首页记账与签文渲染、明细、统计、成就、我的主题切换、生辰排盘、编辑页加载');

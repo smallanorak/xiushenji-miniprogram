@@ -217,6 +217,10 @@ Page({
     wx.switchTab({ url: '/pages/profile/index' });
   },
 
+  goBazi() {
+    wx.navigateTo({ url: '/pages/bazi/index' });
+  },
+
   onShareAppMessage() {
     return {
       title: '修身记 · 四资源统一账本',

@@ -35,7 +35,8 @@ Page({
     continuous: 0,
     unlockedCount: 0,
     level: 1,
-    levelTitle: '修身初学'
+    levelTitle: '修身初学',
+    baziSummary: '四柱 · 五行 · 日主参考'
   },
 
   onLoad() {
@@ -69,13 +70,15 @@ Page({
     const records = store.loadRecords();
     const progress = store.loadProgress();
     const achievements = core.buildAchievements(records, progress);
+    const baziProfile = store.loadBaziProfile();
     this.setData({
       totalRecords: records.length,
       continuous: core.getContinuousDays(records, new Date()),
       unlockedCount: achievements.filter(a => a.unlocked).length,
       level: core.levelOf(progress.totalPoints),
       levelTitle: core.levelTitleOf(progress.totalPoints),
-      budgetOptions: budgetOptionsFromStore()
+      budgetOptions: budgetOptionsFromStore(),
+      baziSummary: baziProfile ? `${baziProfile.cityName || '出生地'} · 已录入` : '四柱 · 五行 · 日主参考'
     });
   },
 
@@ -178,5 +181,9 @@ Page({
 
   goAchievements() {
     wx.navigateTo({ url: '/pages/achievements/index' });
+  },
+
+  goBazi() {
+    wx.navigateTo({ url: '/pages/bazi/index' });
   }
 });

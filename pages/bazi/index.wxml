@@ -1,0 +1,99 @@
+<view class="page theme-{{theme}}">
+  <view class="page-head">
+    <view class="page-title">生辰排盘</view>
+    <view class="page-sub">传统历法展示，不做吉凶判断</view>
+  </view>
+
+  <view class="content">
+    <view class="card bazi-card">
+      <block wx:if="{{editing}}">
+        <view class="bazi-intro">按北京时间填写出生年月日时。出生地只用于经度校正和真太阳时，不上传、不参与记账。</view>
+
+        <view class="bazi-field">
+          <view class="bazi-label">出生日期</view>
+          <picker mode="date" value="{{dateText}}" start="1900-01-01" end="{{maxDate}}" bindchange="onDateChange">
+            <view class="bazi-picker {{dateText ? '' : 'placeholder'}}">{{dateText || '请选择出生日期'}} ›</view>
+          </picker>
+        </view>
+
+        <view class="bazi-row">
+          <view class="bazi-field bazi-half">
+            <view class="bazi-label">出生时间</view>
+            <picker mode="time" value="{{timeText}}" bindchange="onTimeChange">
+              <view class="bazi-picker">{{timeText}} ›</view>
+            </picker>
+          </view>
+          <view class="bazi-field bazi-half">
+            <view class="bazi-label">出生地</view>
+            <picker range="{{cityNames}}" value="{{cityIndex}}" bindchange="onCityChange">
+              <view class="bazi-picker">{{cityName}} ›</view>
+            </picker>
+          </view>
+        </view>
+
+        <view class="bazi-field">
+          <view class="bazi-label">出生地经度（东经）</view>
+          <input class="bazi-input" type="digit" value="{{longitudeText}}" bindinput="onLongitudeInput" />
+        </view>
+
+        <view class="bazi-form-note">真太阳时 = 北京时间 + 经度校正 + 均时差；1986–1991 年夏季夏令时按 1 小时自动折算。23:00 起按子初换日。</view>
+
+        <button class="primary-btn" hover-class="none" bindtap="save">保存并排盘</button>
+        <button wx:if="{{saved}}" class="ghost-btn" hover-class="none" bindtap="cancel">取消</button>
+      </block>
+
+      <block wx:else>
+        <view class="bazi-result-head">
+          <view class="bazi-result-main">
+            <view class="bazi-kicker">生辰四柱</view>
+            <view class="bazi-title">{{result.title}}</view>
+            <view class="bazi-sub">{{result.cityName}} · {{result.birthText}}</view>
+            <view class="bazi-sub">真太阳时 {{result.solarText}}{{result.dstText}}</view>
+          </view>
+          <view class="bazi-seal">盘</view>
+        </view>
+
+        <view class="bazi-pillar-grid">
+          <view class="bazi-pillar" wx:for="{{result.pillars}}" wx:key="key">
+            <view class="bazi-pillar-label">{{item.label}}</view>
+            <view class="bazi-pillar-chars">
+              <text class="bazi-stem" style="color: {{item.stemColor}};">{{item.stem}}</text>
+              <text class="bazi-branch" style="color: {{item.branchColor}};">{{item.branch}}</text>
+            </view>
+            <view class="bazi-pillar-elements">{{item.elementText}}</view>
+            <view class="bazi-pillar-hidden">{{item.hiddenText}}</view>
+          </view>
+        </view>
+
+        <view class="bazi-section">
+          <view class="bazi-section-head">
+            <view class="bazi-section-title">五行明字</view>
+            <view class="bazi-section-note">天干地支 8 字</view>
+          </view>
+          <view class="bazi-bar-row" wx:for="{{result.fiveElements}}" wx:key="name">
+            <view class="bazi-bar-name">{{item.name}}</view>
+            <view class="bazi-bar-track">
+              <view class="bazi-bar-fill" style="width: {{item.width}}%; background: {{item.color}};"></view>
+            </view>
+            <view class="bazi-bar-count">{{item.count}}</view>
+          </view>
+          <view class="bazi-missing">{{result.missingText}}</view>
+        </view>
+
+        <view class="bazi-daymaster">
+          <view class="bazi-daymaster-main">{{result.dayMasterText}}</view>
+          <view class="bazi-daymaster-note">{{result.strengthNote}}</view>
+        </view>
+
+        <view class="bazi-today">{{result.todayText}}</view>
+
+        <view class="bazi-actions">
+          <button class="ghost-btn bazi-action-btn" hover-class="none" bindtap="edit">修改生辰</button>
+          <button class="ghost-btn bazi-action-btn danger" hover-class="none" bindtap="remove">删除生辰</button>
+        </view>
+
+        <view class="bazi-note">{{result.disclaimer}}</view>
+      </block>
+    </view>
+  </view>
+</view>
